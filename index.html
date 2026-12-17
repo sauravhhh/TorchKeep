@@ -1,290 +1,221 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>TorchKeep — Every card. One secure vault.</title>
-<meta name="description" content="TorchKeep keeps every credit card in one secure vault on your phone, fully offline. AES-256, fingerprint lock, no internet permission.">
-<meta name="theme-color" content="#0a0a0f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23f59e0b'/%3E%3Cpath d='M50 18c8 14 20 20 20 34a20 20 0 1 1-40 0c0-14 12-20 20-34z' fill='%230a0a0f'/%3E%3C/svg%3E">
+<title>TorchKeep — Card Vault</title><meta name="theme-color" content="#0b0f1a">
+<meta name="description" content="Save your cards in an encrypted vault on your phone. Offline, PIN locked.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TorchKeep">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#0a0a0f;--panel:#13131c;--panel2:#1a1a26;--line:#262635;--text:#f5f3ee;--muted:#a7a5b5;--amber:#f59e0b;--amber2:#fbbf24;--green:#34d399}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:20;background:rgba(10,10,15,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:62px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
-.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,var(--amber2),#d97706);display:grid;place-items:center;font-size:18px}
-.nav-links{display:none;gap:26px;color:var(--muted);font-size:14px}
-.nav-links a:hover{color:var(--text)}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:999px;padding:12px 22px;font-size:15px;transition:transform .15s,opacity .15s}
-.btn:active{transform:scale(.97)}
-.btn-amber{background:linear-gradient(145deg,var(--amber2),#d97706);color:#1a1205}
-.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
-.btn[disabled]{opacity:.55;cursor:not-allowed}
-.hero{padding:64px 0 40px;text-align:center;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-40% 10% auto;height:520px;background:radial-gradient(closest-side,rgba(245,158,11,.22),transparent);pointer-events:none}
-.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:6px 14px;font-size:13px;position:relative}
-.badge b{color:var(--green)}
-h1{font-size:clamp(38px,8vw,68px);line-height:1.05;letter-spacing:-.03em;margin:22px auto 16px;max-width:760px;position:relative}
-h1 .amber{background:linear-gradient(90deg,var(--amber2),#f97316);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--muted);font-size:clamp(16px,2.6vw,19px);max-width:620px;margin:0 auto 30px;position:relative}
-.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
-.hero-note{color:var(--muted);font-size:13px;margin-top:14px;position:relative}
-.trust{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px;position:relative}
-.trust span{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;font-size:13px;color:var(--muted)}
-.trust b{color:var(--text)}
-section{padding:56px 0}
-.sec-head{text-align:center;max-width:640px;margin:0 auto 36px}
-.sec-head .kicker{color:var(--amber2);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
-.sec-head h2{font-size:clamp(28px,5vw,42px);letter-spacing:-.02em;margin:10px 0}
-.sec-head p{color:var(--muted)}
-.grid{display:grid;gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}
-.card .icon{width:46px;height:46px;border-radius:14px;background:rgba(245,158,11,.13);display:grid;place-items:center;font-size:22px;margin-bottom:14px}
-.card h3{font-size:18px;margin-bottom:6px}
-.card p{color:var(--muted);font-size:15px}
-.card ul{list-style:none;margin-top:10px}
-.card li{color:var(--muted);font-size:15px;padding:5px 0 5px 24px;position:relative}
-.card li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
-.demo-shell{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:28px;padding:22px;max-width:460px;margin:0 auto;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.demo-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.demo-top b{font-size:17px}
-.demo-tag{font-size:11px;font-weight:800;letter-spacing:.08em;color:#1a1205;background:var(--amber2);border-radius:999px;padding:4px 10px}
-.search{width:100%;background:#0d0d14;border:1px solid var(--line);border-radius:14px;color:var(--text);padding:13px 16px;font:inherit;font-size:15px;outline:none}
-.search:focus{border-color:var(--amber)}
-.view-tabs{display:flex;gap:8px;margin:14px 0}
-.view-tabs button{flex:1;background:#0d0d14;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:9px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
-.view-tabs button.active{background:var(--amber);border-color:var(--amber);color:#1a1205}
-.cc{border-radius:20px;padding:20px;color:#fff;cursor:pointer;position:relative;overflow:hidden;min-height:168px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s,box-shadow .25s;border:1px solid rgba(255,255,255,.14)}
-.cc::after{content:"";position:absolute;right:-60px;top:-80px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.13)}
-.cc .bank{font-weight:800;letter-spacing:.04em;font-size:14px;text-transform:uppercase}
-.cc .chip{width:38px;height:28px;border-radius:6px;background:linear-gradient(145deg,#fde68a,#d97706);margin:14px 0}
-.cc .num{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(16px,4.6vw,20px);letter-spacing:.08em}
-.cc .meta{display:flex;justify-content:space-between;color:rgba(255,255,255,.82);font-size:12px;margin-top:10px;text-transform:uppercase;letter-spacing:.06em}
-.cc .pin{position:absolute;top:16px;right:18px;font-size:16px;z-index:1}
-.cards-stack .cc{margin-top:-104px;box-shadow:0 -12px 30px rgba(0,0,0,.45)}
-.cards-stack .cc:first-child{margin-top:0}
-.cards-stack .cc.selected{transform:translateY(-14px);outline:none}
-.cards-list .cc{min-height:0;padding:16px 18px;margin-bottom:10px}
-.cards-list .cc .chip{display:none}
-.cards-list .cc .num{font-size:15px}
-.cards-card .cc{margin-bottom:14px}
-.cc.selected{outline:2px solid var(--amber2);outline-offset:2px}
-.demo-actions{display:flex;gap:10px;margin-top:18px}
-.demo-actions .btn{flex:1;justify-content:center}
-.demo-note{text-align:center;color:var(--muted);font-size:12.5px;margin-top:12px}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:#1f1f2c;border:1px solid var(--line);color:var(--text);padding:13px 20px;border-radius:999px;font-size:14px;font-weight:600;transition:transform .3s;z-index:50;box-shadow:0 16px 40px rgba(0,0,0,.5);max-width:92vw;text-align:center}
-.toast.show{transform:translate(-50%,0)}
-.steps{display:grid;gap:16px;counter-reset:step}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}
-.step::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--amber);color:#1a1205;font-weight:900;margin-bottom:14px}
-.step h3{margin-bottom:6px}.step p{color:var(--muted);font-size:15px}
-.faq{max-width:760px;margin:0 auto;display:grid;gap:12px}
-.faq details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:14px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--amber2);font-size:20px;line-height:1}
-.faq details[open] summary::after{content:"–"}
-.faq p{color:var(--muted);font-size:15px;margin-top:10px}
-.cta{text-align:center;background:linear-gradient(160deg,rgba(245,158,11,.16),var(--panel));border:1px solid var(--line);border-radius:28px;padding:48px 24px}
-.cta h2{font-size:clamp(28px,5vw,40px);letter-spacing:-.02em;margin-bottom:12px}
-.cta p{color:var(--muted);max-width:520px;margin:0 auto 26px}
-footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:14px}
-.foot{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
-footer a{color:var(--text);font-weight:600}
-@media(min-width:720px){
- .nav-links{display:flex}
- .grid{grid-template-columns:repeat(3,1fr)}
- .steps{grid-template-columns:repeat(3,1fr)}
- .hero{padding:88px 0 56px}
-}
-</style>
-</head>
-<body>
-<header>
- <div class="wrap nav">
-  <a class="logo" href="#"><span class="logo-mark">🔥</span>TorchKeep</a>
-  <nav class="nav-links">
-   <a href="#demo">Demo</a><a href="#security">Security</a><a href="#pay">Pay faster</a><a href="#many">Many cards</a><a href="#faq">FAQ</a>
-  </nav>
-  <button class="btn btn-amber" disabled title="Coming soon">Coming soon</button>
- </div>
-</header>
-
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0b0f1a;--card:#151c2e;--line:#26314d;--txt:#eef2ff;--mut:#94a3c4;--acc:#f59e0b;--acc2:#f97316;--red:#ef4444}
+body{background:#05070d;color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:430px;margin:0 auto;min-height:100dvh;background:var(--bg);box-shadow:0 0 40px #000}
+header{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-size:20px}
+h1{font-size:20px}header p{font-size:12px;color:var(--mut)}.sp{flex:1}
+.iconbtn{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 12px;cursor:pointer}
+main{padding:18px 16px 110px}.hidden{display:none!important}
+.lock{text-align:center;padding-top:7vh}.lock .big{font-size:54px}.lock h2{margin:14px 0 6px;font-size:24px}
+.lock p{color:var(--mut);font-size:14px;line-height:1.5;max-width:320px;margin:0 auto}
+.dots{display:flex;gap:12px;justify-content:center;margin:26px 0 8px}
+.dot{width:15px;height:15px;border-radius:50%;border:2px solid var(--mut)}.dot.on{background:var(--acc);border-color:var(--acc)}
+.pinmsg{min-height:22px;color:var(--red);font-size:14px}
+.pad{display:grid;grid-template-columns:repeat(3,76px);gap:14px;justify-content:center;margin-top:10px}
+.pad button{height:64px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:24px;cursor:pointer}
+.pad .ghost{border:0;background:transparent}
+.search{width:100%;padding:13px 15px;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:16px;outline:none}
+.views{display:flex;gap:8px;margin:14px 0}.views button{flex:1;padding:10px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--mut);cursor:pointer}
+.views button.on{background:var(--acc);color:#111;border-color:var(--acc);font-weight:700}
+.cc{border-radius:18px;padding:18px;margin-bottom:14px;color:#fff;position:relative;overflow:hidden;cursor:pointer}
+.cc:before{content:"";position:absolute;right:-40px;top:-60px;width:180px;height:180px;border-radius:50%;background:#ffffff18}
+.cc .bank{font-size:13px;opacity:.85;text-transform:uppercase;letter-spacing:1px}
+.cc .name{font-size:18px;font-weight:700;margin:2px 0 16px}.cc .num{font-size:20px;letter-spacing:2px}
+.cc .meta{display:flex;gap:22px;margin-top:14px;font-size:13px}.cc .pin{position:absolute;top:14px;right:16px}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer}
+.chip{width:44px;height:32px;border-radius:8px;display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
+.row b{display:block}.row span{color:var(--mut);font-size:13px}
+.empty{text-align:center;color:var(--mut);padding:56px 20px;line-height:1.6}.empty .big{font-size:46px}
+.fab{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);width:min(398px,calc(100% - 32px));padding:16px;border:0;border-radius:15px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#111;font-size:17px;font-weight:800;cursor:pointer;z-index:6}
+.sheet{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet .box{background:#101728;width:min(430px,100%);max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px 28px}
+.sheet h3{font-size:20px;margin-bottom:8px}label{display:block;font-size:13px;color:var(--mut);margin:13px 0 6px}
+input,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:16px;outline:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{width:100%;padding:15px;border:0;border-radius:13px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#111;font-weight:800;font-size:16px;margin-top:18px;cursor:pointer}
+.btn2{width:100%;padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--txt);margin-top:10px;cursor:pointer}
+.danger{color:var(--red)}
+.copygrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+.copygrid button{padding:13px 4px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer}
+.copygrid b{display:block;margin-top:3px}
+.note{font-size:12.5px;color:var(--mut);line-height:1.55;margin-top:16px}
+.warn{color:var(--acc);font-size:13px;min-height:18px;margin-top:8px}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#1e2946;color:#fff;padding:12px 18px;border-radius:12px;z-index:40;opacity:0;pointer-events:none;transition:.25s;max-width:90%;text-align:center}
+.toast.show{opacity:1}
+</style></head><body>
+<div class="wrap">
+<header><div class="logo">🔥</div><div><h1>TorchKeep</h1><p>Cards, saved on this phone only</p></div><div class="sp"></div>
+<button class="iconbtn hidden" id="installBtn">Install</button>
+<button class="iconbtn hidden" id="lockBtn">🔒 Lock</button></header>
 <main>
- <div class="hero wrap">
-  <span class="badge"><b>●</b> Fully offline · No internet permission</span>
-  <h1>Every card.<br>One <span class="amber">secure vault.</span></h1>
-  <p class="sub">If you carry many credit cards, this one is for you. TorchKeep keeps every card in one secure vault on your phone — fully offline, opened only by you.</p>
-  <div class="hero-cta">
-   <button class="btn btn-amber" disabled>⬇ Download — coming soon</button>
-   <a class="btn btn-ghost" href="#demo">Try the demo ↓</a>
-  </div>
-  <p class="hero-note">Android app in the works. No fake store link — the button lights up when it is live.</p>
-  <div class="trust">
-   <span><b>AES-256</b> encryption</span>
-   <span><b>Fingerprint</b> unlock</span>
-   <span><b>Zero</b> internet permission</span>
-   <span><b>45s</b> clipboard wipe</span>
-  </div>
- </div>
-
- <section id="demo" class="wrap">
-  <div class="sec-head">
-   <div class="kicker">Interactive demo</div>
-   <h2>Feel the vault</h2>
-   <p>Tap a card, switch views, search by bank or last 4 digits. Every card below is fake — this page never asks for real card details.</p>
-  </div>
-  <div class="demo-shell">
-   <div class="demo-top"><b>🔐 My Vault</b><span class="demo-tag">DEMO · FAKE CARDS</span></div>
-   <input class="search" id="search" type="search" placeholder="Search bank, card name or last 4…" aria-label="Search demo cards">
-   <div class="view-tabs" role="tablist">
-    <button data-view="stack" class="active">Stacked</button>
-    <button data-view="card">Card</button>
-    <button data-view="list">List</button>
-   </div>
-   <div id="cards" class="cards-stack"></div>
-   <div class="demo-actions">
-    <button class="btn btn-amber" id="payBtn">⚡ Pay</button>
-    <button class="btn btn-ghost" id="lockBtn">🔒 Lock vault</button>
-   </div>
-   <p class="demo-note" id="demoNote">Selected: HDFC Regalia ···· 4242 — demo only, nothing is copied or sent.</p>
-  </div>
- </section>
-
- <section id="security" class="wrap">
-  <div class="sec-head">
-   <div class="kicker">Security first</div>
-   <h2>Built so your cards can't leak</h2>
-   <p>Not “trust us” security. TorchKeep is designed so the data physically cannot leave your phone.</p>
-  </div>
-  <div class="grid">
-   <div class="card"><div class="icon">📴</div><h3>No internet permission</h3><p>The app can't send your data anywhere — it has no way to reach the network at all.</p></div>
-   <div class="card"><div class="icon">🛡️</div><h3>AES-256 encryption</h3><p>Your vault is encrypted with a key held in your phone's secure hardware, not in the app.</p></div>
-   <div class="card"><div class="icon">👆</div><h3>Opens only for you</h3><p>Fingerprint or screen lock, every time. Leave the app and it locks behind you instantly.</p></div>
-   <div class="card"><div class="icon">🚫</div><h3>Screenshots blocked</h3><p>Card screens can't be captured, and copied numbers are wiped from the clipboard after 45 seconds.</p></div>
-   <div class="card"><div class="icon">🔒</div><h3>Auto-lock</h3><p>Switch apps, take a call, hand your phone over — TorchKeep is already locked.</p></div>
-   <div class="card"><div class="icon">📱</div><h3>On your phone only</h3><p>No account, no cloud, no server. Your cards live in one vault, on one device: yours.</p></div>
-  </div>
- </section>
-
- <section id="pay" class="wrap">
-  <div class="sec-head">
-   <div class="kicker">Pay faster</div>
-   <h2>Checkout in seconds</h2>
-   <p>Stop typing 16 digits from a photo of your card. One tap and you are ready to pay.</p>
-  </div>
-  <div class="steps">
-   <div class="step"><h3>Tap Pay on a card</h3><p>The card number is copied instantly, ready to paste at checkout.</p></div>
-   <div class="step"><h3>Expiry &amp; CVV, one tap</h3><p>A 1-minute notification lets you copy expiry and CVV without reopening the app.</p></div>
-   <div class="step"><h3>Only while unlocked</h3><p>Copy buttons work only while your phone is unlocked — and the clipboard wipes itself after 45 seconds.</p></div>
-  </div>
- </section>
-
- <section id="many" class="wrap">
-  <div class="sec-head">
-   <div class="kicker">Made for many cards</div>
-   <h2>Ten cards? Twenty? Sorted.</h2>
-   <p>Rewards hunters, points collectors, offer chasers — your whole wallet, organised.</p>
-  </div>
-  <div class="grid">
-   <div class="card"><div class="icon">🃏</div><h3>Three views</h3><ul><li>Card view for the full look</li><li>Stacked view to flip through</li><li>Compact list for speed</li></ul></div>
-   <div class="card"><div class="icon">🔎</div><h3>Instant search</h3><ul><li>Search by bank</li><li>Search by card name</li><li>Search by last 4 digits</li></ul></div>
-   <div class="card"><div class="icon">📌</div><h3>Your order, your pins</h3><ul><li>Drag to reorder</li><li>Pin favourites on top</li><li>Daily drivers first, always</li></ul></div>
-   <div class="card"><div class="icon">📶</div><h3>Add by tapping</h3><p>Tap a contactless card on your phone (NFC) and the details fill themselves in.</p></div>
-   <div class="card"><div class="icon">📷</div><h3>Add by scanning</h3><p>Scan a photo of the card, or paste the details — TorchKeep tidies them up.</p></div>
-   <div class="card"><div class="icon">💳</div><h3>Every bank, one place</h3><p>HDFC, SBI, Axis, ICICI, Amex and the rest — finally in a single vault instead of five apps.</p></div>
-  </div>
- </section>
-
- <section id="faq" class="wrap">
-  <div class="sec-head">
-   <div class="kicker">FAQ</div>
-   <h2>Questions, answered</h2>
-  </div>
-  <div class="faq">
-   <details><summary>Is TorchKeep really offline?</summary><p>Yes. The app has no internet permission, so it cannot send your card data anywhere — there is no server, no account and no sync.</p></details>
-   <details><summary>How is my vault protected?</summary><p>Cards are encrypted with AES-256 using a key in your phone's secure hardware. The vault opens only with your fingerprint or screen lock, locks as soon as you leave the app, blocks screenshots, and wipes copied numbers after 45 seconds.</p></details>
-   <details><summary>How does paying work?</summary><p>Tap Pay on a card and the number is copied instantly. A 1-minute notification then lets you copy expiry and CVV in one tap. Copy buttons work only while your phone is unlocked.</p></details>
-   <details><summary>How do I add my cards?</summary><p>Tap a contactless card on your phone (NFC), scan a photo of it, or paste the details in.</p></details>
-   <details><summary>When can I download it?</summary><p>TorchKeep is coming soon. The download button on this page will go live with the real store link — no placeholders, no fake links.</p></details>
-   <details><summary>Does this website collect card details?</summary><p>Never. The demo above uses clearly fake cards, runs entirely in your browser, and sends nothing anywhere.</p></details>
-  </div>
- </section>
-
- <section class="wrap">
-  <div class="cta">
-   <h2>Carry the torch.<br>Keep every card.</h2>
-   <p>One offline vault for every card you own — secure by design, fast at checkout.</p>
-   <button class="btn btn-amber" disabled>⬇ Download — coming soon</button>
-  </div>
- </section>
+<section id="lockView" class="lock"><div class="big">🔐</div><h2 id="lockTitle">Set your PIN</h2>
+<p id="lockText"></p><div class="dots" id="dots"></div><div class="pinmsg" id="pinMsg"></div>
+<div class="pad" id="pad"></div>
+<p class="note">AES-GCM encryption · Works offline · Nothing leaves this device.<br>Web app limit: it cannot block screenshots like a native app.</p></section>
+<section id="vaultView" class="hidden">
+<input class="search" id="search" placeholder="Search bank, name or last 4">
+<div class="views"><button data-v="card" class="on">Cards</button><button data-v="list">List</button></div>
+<div id="list"></div></section>
 </main>
-
-<footer>
- <div class="wrap foot">
-  <a class="logo" href="#" style="font-size:16px"><span class="logo-mark" style="width:28px;height:28px;font-size:15px">🔥</span>TorchKeep</a>
-  <span>Fully offline credit-card vault · Demo cards are fake</span>
-  <a href="https://sauravhhh.com/">sauravhhh.com</a>
- </div>
-</footer>
-
-<div class="toast" id="toast" role="status"></div>
-
+<button class="fab hidden" id="addBtn">+ Save a card</button>
+</div>
+<div class="sheet hidden" id="sheet"><div class="box" id="sheetBox"></div></div>
+<div class="toast" id="toast"></div>
 <script>
-const CARDS=[
- {bank:"HDFC Bank",name:"Regalia",last4:"4242",exp:"08/28",holder:"A. DEMO",grad:"linear-gradient(135deg,#1e3a8a,#0ea5e9)",pin:true},
- {bank:"SBI Card",name:"SimplyCLICK",last4:"1005",exp:"11/27",holder:"A. DEMO",grad:"linear-gradient(135deg,#312e81,#7c3aed)",pin:true},
- {bank:"Axis Bank",name:"Magnus",last4:"7788",exp:"03/29",holder:"A. DEMO",grad:"linear-gradient(135deg,#7f1d1d,#dc2626)"},
- {bank:"ICICI Bank",name:"Amazon Pay",last4:"3321",exp:"06/28",holder:"A. DEMO",grad:"linear-gradient(135deg,#134e4a,#14b8a6)"},
- {bank:"American Express",name:"Platinum Travel",last4:"9001",exp:"12/27",holder:"A. DEMO",grad:"linear-gradient(135deg,#374151,#9ca3af)"},
- {bank:"Kotak",name:"811 DreamDifferent",last4:"5566",exp:"01/30",holder:"A. DEMO",grad:"linear-gradient(135deg,#831843,#ec4899)"}
-];
-let view="stack",selected=0,query="";
-const box=document.getElementById("cards"),note=document.getElementById("demoNote"),toast=document.getElementById("toast");
-let toastTimer;
-function showToast(msg){toast.textContent=msg;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2600)}
-function render(){
- const list=CARDS.map((c,i)=>({...c,i})).filter(c=>{
-  const q=query.trim().toLowerCase();
-  return !q||c.bank.toLowerCase().includes(q)||c.name.toLowerCase().includes(q)||c.last4.includes(q);
- });
- box.className="cards-"+view;
- box.innerHTML=list.length?list.map(c=>`
-  <article class="cc ${c.i===selected?"selected":""}" data-i="${c.i}" style="background:${c.grad}" tabindex="0" aria-label="Fake demo card ${c.bank} ${c.name} ending ${c.last4}">
-   ${c.pin?'<span class="pin" title="Pinned favourite">📌</span>':""}
-   <div><div class="bank">${c.bank}</div><div class="chip"></div></div>
-   <div>
-    <div class="num">···· ···· ···· ${c.last4}</div>
-    <div class="meta"><span>${c.name}</span><span>${c.holder}</span><span>${c.exp}</span></div>
-   </div>
-  </article>`).join("")
-  :'<p style="text-align:center;color:var(--muted);padding:26px 0">No demo card matches. Try “HDFC” or “4242”.</p>';
- box.querySelectorAll(".cc").forEach(el=>{
-  const pick=()=>{selected=+el.dataset.i;render();updateNote()};
-  el.addEventListener("click",pick);
-  el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}});
- });
+"use strict";
+const $=s=>document.querySelector(s),enc=new TextEncoder(),dec=new TextDecoder();
+let pin="",stage="set",firstPin="",currentPin="",key=null,cards=[],view="card",wipeTimer=null,installEvt=null;
+const hasVault=()=>!!localStorage.getItem("tk_vault");
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+async function derive(p,salt){
+ const base=await crypto.subtle.importKey("raw",enc.encode(p),"PBKDF2",false,["deriveKey"]);
+ return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:210000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
 }
-function updateNote(){
- const c=CARDS[selected];
- note.textContent=`Selected: ${c.bank} ${c.name} ···· ${c.last4} — demo only, nothing is copied or sent.`;
+async function save(){
+ const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ key=await derive(currentPin,salt);
+ const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,enc.encode(JSON.stringify(cards)));
+ localStorage.setItem("tk_vault",JSON.stringify({s:b64(salt),i:b64(iv),d:b64(ct)}));
 }
-document.querySelectorAll(".view-tabs button").forEach(b=>b.addEventListener("click",()=>{
- document.querySelectorAll(".view-tabs button").forEach(x=>x.classList.remove("active"));
- b.classList.add("active");view=b.dataset.view;render();
-}));
-document.getElementById("search").addEventListener("input",e=>{query=e.target.value;render()});
-document.getElementById("payBtn").addEventListener("click",()=>{
- const c=CARDS[selected];
- showToast(`⚡ Demo: ${c.bank} ${c.name} number would copy now, CVV notification for 1 minute. Fake card — nothing copied.`);
+async function unlock(p){
+ const v=JSON.parse(localStorage.getItem("tk_vault")),k=await derive(p,unb64(v.s));
+ const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(v.i)},k,unb64(v.d));
+ cards=JSON.parse(dec.decode(pt));key=k;currentPin=p;
+}
+function renderLock(){
+ $("#lockTitle").textContent=stage==="set"?"Set your PIN":stage==="confirm"?"Enter PIN again":"Unlock TorchKeep";
+ $("#lockText").textContent=stage==="unlock"?"Enter your PIN to open your cards.":"This PIN encrypts your cards on this phone. There is no recovery — remember it.";
+ $("#dots").innerHTML=[0,1,2,3].map(i=>`<div class="dot ${pin.length>i?"on":""}"></div>`).join("");
+}
+function lock(){
+ key=null;currentPin="";cards=[];pin="";stage=hasVault()?"unlock":"set";
+ $("#vaultView").classList.add("hidden");$("#addBtn").classList.add("hidden");$("#lockBtn").classList.add("hidden");
+ $("#lockView").classList.remove("hidden");closeSheet();renderLock();
+}
+function openVault(){
+ $("#lockView").classList.add("hidden");$("#vaultView").classList.remove("hidden");
+ $("#addBtn").classList.remove("hidden");$("#lockBtn").classList.remove("hidden");render();
+}
+async function pinDone(){
+ if(stage==="set"){firstPin=pin;pin="";stage="confirm";renderLock();return}
+ if(stage==="confirm"){
+  if(pin!==firstPin){$("#pinMsg").textContent="PINs did not match. Try again.";pin="";firstPin="";stage="set";renderLock();return}
+  currentPin=pin;cards=[];await save();pin="";openVault();toast("Vault created");return;
+ }
+ try{await unlock(pin);pin="";$("#pinMsg").textContent="";openVault()}
+ catch(e){$("#pinMsg").textContent="Wrong PIN";pin="";renderLock()}
+}
+[1,2,3,4,5,6,7,8,9,"",0,"⌫"].forEach(n=>{
+ const b=document.createElement("button");b.textContent=n;if(n==="")b.className="ghost";
+ b.onclick=()=>{if(n==="")return;$("#pinMsg").textContent="";
+  if(n==="⌫")pin=pin.slice(0,-1);else if(pin.length<4)pin+=n;
+  renderLock();if(pin.length===4)setTimeout(pinDone,120)};
+ $("#pad").appendChild(b);
 });
-document.getElementById("lockBtn").addEventListener("click",()=>showToast("🔒 Demo: vault locked. In the app, fingerprint opens it again."));
-render();updateNote();
-</script>
-</body>
-</html>
+const COLORS=[["#1d4ed8","#0ea5e9"],["#7c3aed","#db2777"],["#065f46","#10b981"],["#9a3412","#f59e0b"],["#111827","#475569"],["#831843","#e11d48"],["#164e63","#0891b2"]];
+const colorFor=c=>COLORS[[...c.id].reduce((a,x)=>a+x.charCodeAt(0),0)%COLORS.length];
+function render(){
+ const q=$("#search").value.trim().toLowerCase();
+ let list=[...cards].sort((a,b)=>(b.fav-a.fav)||a.name.localeCompare(b.name));
+ if(q)list=list.filter(c=>(c.bank+" "+c.name+" "+c.number.slice(-4)).toLowerCase().includes(q));
+ const el=$("#list");
+ if(!cards.length){el.innerHTML=`<div class="empty"><div class="big">💳</div>No cards yet.<br>Tap “Save a card” to add your first one.</div>`;return}
+ if(!list.length){el.innerHTML=`<div class="empty">No card matches.</div>`;return}
+ el.innerHTML=list.map(c=>{const[a,b]=colorFor(c);
+  return view==="card"
+  ?`<div class="cc" data-id="${c.id}" style="background:linear-gradient(135deg,${a},${b})"><div class="bank">${esc(c.bank)||"Card"}</div><div class="name">${esc(c.name)}</div>${c.fav?'<div class="pin">📌</div>':""}<div class="num">•••• •••• •••• ${c.number.slice(-4)}</div><div class="meta"><span>Expires ${esc(c.expiry)||"—"}</span><span>${esc(c.holder)}</span></div></div>`
+  :`<div class="row" data-id="${c.id}"><div class="chip" style="background:linear-gradient(135deg,${a},${b})">${esc((c.bank||"C")[0].toUpperCase())}</div><div><b>${esc(c.name)} ${c.fav?"📌":""}</b><span>${esc(c.bank)} · •••• ${c.number.slice(-4)}</span></div></div>`;
+ }).join("");
+ el.querySelectorAll("[data-id]").forEach(n=>n.onclick=()=>showCard(n.dataset.id));
+}
+$("#search").oninput=render;
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.v;
+ document.querySelectorAll(".views button").forEach(x=>x.classList.toggle("on",x===b));render()});
+function openSheet(h){$("#sheetBox").innerHTML=h;$("#sheet").classList.remove("hidden")}
+function closeSheet(){$("#sheet").classList.add("hidden")}
+$("#sheet").onclick=e=>{if(e.target.id==="sheet")closeSheet()};
+async function copyText(t,label){
+ try{await navigator.clipboard.writeText(t)}catch(e){toast("Copy blocked by browser");return}
+ toast(label+" copied · clears in 45s");clearTimeout(wipeTimer);
+ wipeTimer=setTimeout(async()=>{try{const cur=await navigator.clipboard.readText().catch(()=>null);
+  if(cur===t)await navigator.clipboard.writeText("")}catch(e){}},45000);
+}
+function showCard(id){
+ const c=cards.find(x=>x.id===id);if(!c)return;const[a,b]=colorFor(c);
+ openSheet(`<div class="cc" style="background:linear-gradient(135deg,${a},${b});cursor:default">
+ <div class="bank">${esc(c.bank)||"Card"}</div><div class="name">${esc(c.name)}</div>
+ <div class="num">${c.number.replace(/(.{4})/g,"$1 ").trim()}</div>
+ <div class="meta"><span>Expires ${esc(c.expiry)||"—"}</span><span>CVV ${esc(c.cvv)||"—"}</span><span>${esc(c.holder)}</span></div></div>
+ <button class="btn" id="payBtn">⚡ Pay — copy number</button>
+ <div class="copygrid"><button data-copy="number">Number<b>Copy</b></button>
+ <button data-copy="expiry">Expiry<b>${esc(c.expiry)||"—"}</b></button>
+ <button data-copy="cvv">CVV<b>${esc(c.cvv)||"—"}</b></button></div>
+ <button class="btn2" id="favBtn">${c.fav?"📌 Unpin favourite":"📌 Pin as favourite"}</button>
+ <button class="btn2" id="editBtn">Edit card</button>
+ <button class="btn2 danger" id="delBtn">Delete card</button>
+ <button class="btn2" id="closeBtn">Close</button>`);
+ $("#payBtn").onclick=()=>copyText(c.number,"Card number");
+ document.querySelectorAll("[data-copy]").forEach(x=>x.onclick=()=>{const f=x.dataset.copy;
+  copyText(c[f],f==="number"?"Card number":f.toUpperCase())});
+ $("#favBtn").onclick=async()=>{c.fav=!c.fav;await save();render();showCard(id)};
+ $("#editBtn").onclick=()=>cardForm(c);
+ $("#delBtn").onclick=async()=>{if(!confirm("Delete this card?"))return;
+  cards=cards.filter(x=>x.id!==id);await save();closeSheet();render();toast("Card deleted")};
+ $("#closeBtn").onclick=closeSheet;
+}
+function luhn(n){let s=0;for(let i=0;i<n.length;i++){let d=+n[n.length-1-i];if(i%2){d*=2;if(d>9)d-=9}s+=d}return s%10===0}
+function cardForm(c){
+ const editId=c?c.id:null;c=c||{name:"",bank:"",number:"",expiry:"",cvv:"",holder:""};
+ openSheet(`<h3>${editId?"Edit card":"Save a card"}</h3>
+ <label>Paste details (optional)</label><textarea id="fPaste" rows="2" placeholder="Paste card text, we fill what we find"></textarea>
+ <label>Card name *</label><input id="fName" value="${esc(c.name)}" placeholder="e.g. HDFC Millennia">
+ <label>Bank</label><input id="fBank" value="${esc(c.bank)}" placeholder="e.g. HDFC Bank">
+ <label>Card number *</label><input id="fNum" inputmode="numeric" autocomplete="off" value="${esc(c.number)}" placeholder="1234 5678 9012 3456">
+ <div class="two"><div><label>Expiry MM/YY</label><input id="fExp" inputmode="numeric" value="${esc(c.expiry)}" placeholder="12/28"></div>
+ <div><label>CVV</label><input id="fCvv" inputmode="numeric" autocomplete="off" value="${esc(c.cvv)}" placeholder="123"></div></div>
+ <label>Name on card</label><input id="fHolder" value="${esc(c.holder)}" placeholder="Your name">
+ <div class="warn" id="fWarn"></div>
+ <button class="btn" id="saveBtn">${editId?"Save changes":"Save card"}</button>
+ <button class="btn2" id="cancelBtn">Cancel</button>
+ <p class="note">Saved encrypted on this phone only. Nothing is sent anywhere.</p>`);
+ const num=$("#fNum");
+ num.oninput=()=>{num.value=num.value.replace(/\D/g,"").slice(0,19).replace(/(.{4})/g,"$1 ").trim()};
+ $("#fExp").oninput=e=>{let v=e.target.value.replace(/\D/g,"").slice(0,4);e.target.value=v.length>2?v.slice(0,2)+"/"+v.slice(2):v};
+ $("#fPaste").oninput=e=>{const t=e.target.value;
+  const m=t.replace(/[^\d]/g," ").match(/\b(?:\d[ ]?){13,19}\b/);
+  if(m)num.value=m[0].replace(/\D/g,"").replace(/(.{4})/g,"$1 ").trim();
+  const ex=t.match(/\b(0[1-9]|1[0-2])\s*\/\s*(\d{2})\b/);if(ex)$("#fExp").value=ex[1]+"/"+ex[2];
+  const cv=t.match(/cvv\D{0,4}(\d{3,4})/i);if(cv)$("#fCvv").value=cv[1];};
+ $("#cancelBtn").onclick=closeSheet;
+ $("#saveBtn").onclick=async()=>{
+  const number=num.value.replace(/\D/g,""),name=$("#fName").value.trim();
+  if(!name||number.length<12){$("#fWarn").textContent="Add a card name and full number.";return}
+  if(!luhn(number)&&!confirm("This number may be wrong (check failed). Save anyway?"))return;
+  const data={id:editId||Date.now().toString(36),name,bank:$("#fBank").value.trim(),number,
+   expiry:$("#fExp").value.trim(),cvv:$("#fCvv").value.trim(),holder:$("#fHolder").value.trim(),
+   fav:editId?(cards.find(x=>x.id===editId)||{}).fav||false:false};
+  cards=editId?cards.map(x=>x.id===editId?data:x):[...cards,data];
+  await save();closeSheet();render();toast("Card saved 🔒");
+ };
+}
+$("#addBtn").onclick=()=>cardForm(null);
+$("#lockBtn").onclick=lock;
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&key)lock()});
+window.addEventListener("pagehide",()=>{if(key)lock()});
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;$("#installBtn").classList.remove("hidden")});
+$("#installBtn").onclick=()=>{if(installEvt){installEvt.prompt();installEvt=null;$("#installBtn").classList.add("hidden")}};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+lock();
+</script></body></html>
